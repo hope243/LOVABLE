@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Page d'introduction — Maodo Gueye</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#FFF8FF;
+      --card:#FFFFFF;
+      --accent:#FF7AB6;
+      --accent-2:#FFD27A;
+      --muted:#6B6B6B;
+      --radius:18px;
+      --container:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial}
+    body{background:linear-gradient(180deg,var(--bg),#FFFDF6);display:flex;align-items:center;justify-content:center;padding:48px}
+    .wrap{width:100%;max-width:var(--container)}
+
+    .hero{
+      background:linear-gradient(135deg,rgba(255,122,182,0.08),rgba(255,210,122,0.06));
+      border-radius:calc(var(--radius) + 6px);
+      padding:56px;
+      display:flex;gap:32px;align-items:center;box-shadow:0 12px 30px rgba(17,17,17,0.06);
+    }
+    .avatar{
+      flex:0 0 160px;height:160px;border-radius:24px;background:linear-gradient(180deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:48px;box-shadow:0 8px 20px rgba(255,122,182,0.14);
+    }
+    .content{flex:1}
+    h1{margin:0;font-size:34px;line-height:1.05}
+    .subtitle{color:var(--muted);margin-top:8px;margin-bottom:18px;font-size:16px}
+    .desc{margin:0 0 22px 0;color:#444;max-width:60%}
+    .cta{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);color:white;padding:12px 18px;border-radius:12px;border:0;font-weight:600;cursor:pointer;box-shadow:0 8px 18px rgba(255,122,182,0.12)}
+    .btn.secondary{background:transparent;color:#333;border:1px solid rgba(17,17,17,0.06)}
+    .meta{margin-top:14px;color:var(--muted);font-size:14px}
+
+    /* responsive tweaks (amélioration manuelle) */
+    @media (max-width:720px){
+      .hero{flex-direction:column;align-items:flex-start;padding:28px}
+      .avatar{width:120px;height:120px;border-radius:14px;font-size:36px}
+      .desc{max-width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="avatar" aria-hidden="true">MG</div>
+      <div class="content">
+        <h1 id="hero-title">Maodo Gueye</h1>
+        <div class="subtitle">Développeur Frontend · Passionné par l'UI/UX et les interfaces accessibles</div>
+        <p class="desc">Je crée des interfaces web modernes, accessibles et performantes. J'aime transformer des idées en expériences réactives en combinant design réfléchi et code propre. Mon but : construire des interfaces intuitives qui mettent l'utilisateur au centre.</p>
+
+        <div class="cta">
+          <a class="btn" href="#projects" id="show-projects">Afficher mes projets</a>
+          <button class="btn secondary" onclick="toggleTheme()">Thème adorable</button>
+        </div>
+        <div class="meta">Compétences : HTML • CSS • JS • React • Accessibilité • Design system</div>
+      </div>
+    </section>
+
+    <!-- section projet simulée (lien de destination) -->
+    <section id="projects" style="margin-top:28px;padding:18px;border-radius:12px;background:var(--card);box-shadow:0 6px 18px rgba(10,10,10,0.03);">
+      <strong>Projets</strong>
+      <p style="margin:8px 0 0;color:var(--muted)">(Cette page est une démo exportée depuis un outil « Lovable ». Cliquez sur le bouton pour revenir en haut.)</p>
+    </section>
+  </div>
+
+  <script>
+    // Smooth scroll for the CTA
+    document.getElementById('show-projects').addEventListener('click', function(e){
+      e.preventDefault();document.querySelector(this.getAttribute('href')).scrollIntoView({behavior:'smooth'});
+    });
+
+    // Petite amélioration manuelle : toggle de thème "adorable"
+    function toggleTheme(){
+      document.documentElement.style.setProperty('--bg', '#FFF0F8');
+      document.documentElement.style.setProperty('--accent', '#9B5DE5');
+      document.documentElement.style.setProperty('--accent-2', '#F15BB5');
+    }
+  </script>
+</body>                  
+</html>
